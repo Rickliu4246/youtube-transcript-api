@@ -43,9 +43,9 @@
 .slide .bar-label { line-height: 1.3; }
 .slide .hot .bar-label { font-weight: 700; justify-self: start; background: linear-gradient(transparent 45%, var(--mark) 45% 95%, transparent 95%); }
 .slide .track { display: flex; align-items: center; gap: calc(14 * var(--u)); border-left: calc(2 * var(--u)) solid var(--mute); }
-.slide .track i { height: calc(24 * var(--u)); background: var(--mute); border-radius: 0 calc(4 * var(--u)) calc(4 * var(--u)) 0; }
+.slide .track i { flex: none; /* 不准被文字擠短，否則比例會錯 */ height: calc(24 * var(--u)); background: var(--mute); border-radius: 0 calc(4 * var(--u)) calc(4 * var(--u)) 0; }
 .slide .hot .track i { background: var(--ink); }
-.slide .track b { font-weight: 500; white-space: nowrap; }
+.slide .track b { font-weight: 500; min-width: 0; line-height: 1.25; }
 .slide .hot .track b { font-weight: 700; }
 
 .slide .compare { display: grid; grid-template-columns: 1fr 1fr; gap: calc(56 * var(--u)); }

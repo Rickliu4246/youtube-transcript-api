@@ -35,6 +35,8 @@ test('長條圖用真正畫出來的數值檢查', () => {
   const bars = (value) => slide({ layout: 'bars', bars: { unit: ' 億', items: [{ label: '甲', value }] } });
   assert.deepEqual(messages([bars(145.8)], f), []);
   assert.deepEqual(messages([bars(154.8)], f), ['154.8 億 在研究裡找不到']);
+  const wordy = slide({ layout: 'bars', bars: { unit: ' 億（十二個月合計）', items: [{ label: '甲', value: 145.8 }] } });
+  assert.match(messages([wordy], f)[0], /單位太長/);
 });
 
 test('自己算的數字會驗算', () => {

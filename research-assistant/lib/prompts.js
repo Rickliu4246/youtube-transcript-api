@@ -9,7 +9,7 @@ const SLIDE_RULES = `每頁規則：
 - 一頁只講一件事。整頁的字控制在 150 字內，細節放 notes（講稿，口語，60 到 150 字）。
 - layout 依內容選，並只填該版型的欄位：
   cover（開場：title、subtitle）／statement（一句重話：title、subtitle）／big_number（一個關鍵數字：big_number）／
-  bars（同單位的數量比較，2 到 6 條，最多一條 highlight；不能有負數）／compare（兩方對照，每邊 2 到 4 點）／
+  bars（同單位的數量比較，2 到 6 條，最多一條 highlight；不能有負數；unit 只寫單位，例如「億元」，大數字先換成萬或億）／compare（兩方對照，每邊 2 到 4 點）／
   timeline（3 到 5 個時間點）／points（2 到 4 個重點）／table（最多 4 欄 6 列）／closing（收尾：title 是要聽眾做的事，points 是下一步）。
 - 版型要有變化，不要連續三頁以上用同一種。有數量可比就用 bars 或 big_number。
 - takeaway 是這頁底部的一句補充，沒有必要就不填。

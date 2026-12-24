@@ -130,6 +130,7 @@ export function checkDeck(slides, findings, context = '') {
     const body = s[field];
     if (field && !(Array.isArray(body) ? body.length : body && (body.items ?? body.rows ?? [1]).length)) add('layout', `版型是 ${s.layout}，但缺少 ${field} 內容`);
     if (s.layout === 'bars' && body?.items?.some((b) => b.value < 0)) add('layout', '長條圖不能放負數，請改用表格');
+    if (s.layout === 'bars' && textWidth(body?.unit) > 6) add('layout', '長條圖的單位太長，只留單位，說明改放 takeaway');
     if (s.layout === 'table' && body?.rows?.some((r) => r.length !== body.columns.length)) add('layout', '表格每一列的欄數不一致');
 
     const refs = s.source_refs ?? [];

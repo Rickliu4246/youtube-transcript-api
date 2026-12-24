@@ -15,7 +15,7 @@ export function renderSlide(slide, index, total, findings, editable = false) {
     bars: ({ bars: b }) => {
       if (!b?.items?.length) return '';
       const max = Math.max(...b.items.map((i) => i.value), 0) || 1;
-      return `<div class="bars">${b.items.map((it, i) => `<div class="bar${it.highlight ? ' hot' : ''}">${t(`bars.items.${i}.label`, it.label, 'span', 'bar-label')}<div class="track"><i style="width:${Math.max(0, (it.value / max) * 78).toFixed(2)}%"></i><b>${t(`bars.items.${i}.value`, editable ? it.value : it.value.toLocaleString('en-US', { maximumFractionDigits: 6 }))}${esc(b.unit)}</b></div></div>`).join('')}</div>`;
+      return `<div class="bars">${b.items.map((it, i) => `<div class="bar${it.highlight ? ' hot' : ''}">${t(`bars.items.${i}.label`, it.label, 'span', 'bar-label')}<div class="track"><i style="width:${Math.max(0, (it.value / max) * 70).toFixed(2)}%"></i><b>${t(`bars.items.${i}.value`, it.value.toLocaleString('en-US', { maximumFractionDigits: 6 }))}${esc(b.unit)}</b></div></div>`).join('')}</div>`;
     },
     compare: ({ compare: c }) => c && `<div class="compare">${['left', 'right'].map((k) => `<section>${t(`compare.${k}.heading`, c[k].heading, 'h3')}<ul>${c[k].points.map((x, i) => t(`compare.${k}.points.${i}`, x, 'li')).join('')}</ul></section>`).join('')}</div>`,
     timeline: ({ timeline: l }) => l && `<ol class="timeline">${l.map((x, i) => `<li>${t(`timeline.${i}.when`, x.when, 'b')}${t(`timeline.${i}.what`, x.what, 'p')}</li>`).join('')}</ol>`,
