@@ -1,0 +1,12 @@
+{
+  "name": "research-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "一句話，做到能上台：拆題、查資料、做簡報、備答（本機自用）",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
